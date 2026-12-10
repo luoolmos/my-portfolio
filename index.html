@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Lucía Olmos Ortega, Software Engineer and Full Stack Developer.">
+<title>Lucía Olmos Ortega — Software Engineer</title>
+<style>
+:root{
+  --paper:#f5f2ec; --ink:#24221f; --muted:#777168; --line:#d8d1c6;
+  --accent:#8a6049; --white:#fffdf9; --serif:Georgia,"Times New Roman",serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:-.4px}
+nav{display:flex;gap:26px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.hero{padding:105px 0 90px;display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:end}
+.kicker,.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:bold}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,8vw,102px);line-height:.96;letter-spacing:-4px;margin:22px 0 26px}
+.hero-copy{font-family:var(--serif);font-size:21px;line-height:1.45;max-width:620px;color:#514b43}
+.hero-side{border-left:1px solid var(--line);padding-left:28px;color:var(--muted);font-size:13px}
+.hero-side strong{display:block;color:var(--ink);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:7px}
+.hero-side p{margin:0 0 23px}
+.hero-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:12px 17px;border:1px solid var(--ink);font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
+.btn.primary{background:var(--ink);color:var(--white)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:white}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+.section{padding:76px 0}
+.section-head{display:grid;grid-template-columns:1fr 2fr;gap:50px;margin-bottom:38px}
+.section-head h2{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1.05;margin:0;letter-spacing:-1px}
+.section-intro{max-width:570px;color:var(--muted);font-size:14px;margin:4px 0 0}
+.project{display:grid;grid-template-columns:75px 1fr 1fr;gap:28px;padding:27px 0;border-top:1px solid var(--line)}
+.project:last-child{border-bottom:1px solid var(--line)}
+.project-no{font-family:var(--serif);font-size:26px;color:var(--accent)}
+.project h3{font-family:var(--serif);font-size:27px;font-weight:400;line-height:1.12;margin:0 0 12px}
+.project p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.tags{font-size:10px;line-height:1.8;letter-spacing:.5px;text-transform:uppercase;color:var(--accent)}
+.project-note{font-size:12px;color:var(--muted);border-left:1px solid var(--line);padding-left:22px}
+.project-note strong{display:block;color:var(--ink);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.skill{border-top:1px solid var(--line);padding-top:15px}
+.skill h3{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;margin:0 0 12px}
+.skill p{font-family:var(--serif);font-size:18px;line-height:1.55;margin:0;color:#5a534a}
+.timeline{display:grid;grid-template-columns:1fr 2fr;gap:50px}
+.timeline-item{display:grid;grid-template-columns:180px 1fr;gap:25px;padding:18px 0;border-top:1px solid var(--line)}
+.timeline-item:last-child{border-bottom:1px solid var(--line)}
+.date{font-size:11px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
+.timeline-item h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 3px}
+.timeline-item p{font-size:13px;color:var(--muted);margin:0}
+.education-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.edu{border-top:1px solid var(--line);padding-top:16px}
+.edu h3{font-family:var(--serif);font-size:22px;font-weight:400;margin:0 0 5px}
+.edu p{font-size:12px;color:var(--muted);margin:0}
+footer{background:#24221f;color:var(--paper);padding:62px 0}
+footer .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+footer h2{font-family:var(--serif);font-size:clamp(38px,6vw,66px);font-weight:400;line-height:1;margin:14px 0}
+footer p{font-size:13px;color:#c4bcb1;max-width:430px}
+footer a{color:var(--paper);border-bottom:1px solid #82776c;padding-bottom:3px}
+.footer-meta{text-align:right;font-size:11px;color:#c4bcb1;line-height:2}
+.smallprint{font-size:10px;color:#9e9589;margin-top:40px}
+@media(max-width:760px){
+ .wrap{width:min(100% - 34px,600px)} header{height:auto;padding:20px 0;align-items:flex-start;gap:18px;flex-direction:column}
+ nav{gap:15px;flex-wrap:wrap;font-size:9px}
+ .hero{padding:70px 0 58px;grid-template-columns:1fr;gap:35px}
+ h1{letter-spacing:-2px}
+ .hero-side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+ .section{padding:55px 0}
+ .section-head{grid-template-columns:1fr;gap:16px}
+ .project{grid-template-columns:38px 1fr;gap:15px}
+ .project-note{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+ .skills{grid-template-columns:1fr 1fr;gap:25px}
+ .timeline{grid-template-columns:1fr;gap:15px}
+ .timeline-item{grid-template-columns:1fr;gap:6px}
+ .education-grid{grid-template-columns:1fr}
+ footer .footer-grid{grid-template-columns:1fr}
+ .footer-meta{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#top">Lucía Olmos Ortega</a>
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a><a href="#work">Selected work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" id="about">
+  <div>
+    <div class="kicker">Software Engineer · Full Stack Developer</div>
+    <h1>Building useful<br>digital things.</h1>
+    <p class="hero-copy">I’m a Computer Engineer focused on full-stack development and user-centred technology. I’m motivated by understanding people: their needs, preferences and expectations, then turning those insights into clear, useful digital experiences. I enjoy improving the details that make a product easier, more intuitive and more valuable to the people using it.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="#work">Explore selected work</a>
+      <a class="btn" href="mailto:1308.lucia.pina@gmail.com">Get in touch</a>
+      <a class="btn" href="https://github.com/luoolmos" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+    </div>
+  </div>
+  <aside class="hero-side">
+    <strong>Currently</strong>
+    <p>Full Stack Developer at Carreras Grupo Logístico</p>
+    <strong>Based in</strong>
+    <p>Zaragoza, Spain</p>
+    <strong>Core technologies</strong>
+    <p>Java · Spring Boot · Angular · Kotlin · TypeScript</p>
+    <strong>Background</strong>
+    <p>Computer Engineering, University of Zaragoza · Erasmus+ at the University of Modena and Reggio Emilia</p>
+  </aside>
+</section>
+</div>
+
+<hr class="rule">
+
+<div class="wrap">
+<section class="section" id="work">
+  <div class="section-head">
+    <div><div class="eyebrow">01 / Selected work</div><h2>Projects with<br>a purpose.</h2></div>
+    <p class="section-intro">A selection of academic and engineering projects that reflect my experience across backend development, data integration and frontend applications. Each project is presented from the perspective of the problem, my contribution and the tools used.</p>
+  </div>
+
+  <article class="project">
+    <div class="project-no">01</div>
+    <div>
+      <h3>Wearable Data Integration Architecture</h3>
+      <p>Final Degree Project · Lively Ageing · Erasmus+</p>
+      <p>Designed and implemented a modular architecture to acquire, transform and store biometric data from Garmin and Samsung devices, using OMOP CDM to support interoperability and data quality.</p>
+      <div class="tags">Node.js / Express.js / TypeScript / PostgreSQL / TimescaleDB / Jest / OMOP CDM</div>
+    </div>
+    <div class="project-note"><strong>Focus</strong>Data pipelines · Modular architecture · Interoperability<br><br><strong>Contribution</strong>Architecture design and implementation of the data acquisition, transformation and storage workflow.</div>
+  </article>
+
+  <article class="project">
+    <div class="project-no">02</div>
+    <div>
+      <h3>Cluedo</h3>
+      <p>Team Software Engineering Project</p>
+      <p>Built the backend for a team-developed Cluedo application. Designed the API and database, connecting a shared backend to two frontend clients developed independently with Angular and React.</p>
+      <div class="tags">JavaScript / Express.js / PostgreSQL / AWS / Angular / React / Git</div>
+    </div>
+    <div class="project-note"><strong>Focus</strong>Backend engineering · API design · Database integration<br><br><strong>Contribution</strong>Backend ownership, API development and database management.</div>
+  </article>
+
+  <article class="project">
+    <div class="project-no">03</div>
+    <div>
+      <h3>Centralised VR Device Control</h3>
+      <p>Web Application</p>
+      <p>Developed a web application for centrally controlling multiple virtual reality headsets, including content selection, synchronised playback, volume control and command delivery to devices.</p>
+      <div class="tags">Angular / TypeScript / SQLite / Git</div>
+    </div>
+    <div class="project-note"><strong>Focus</strong>Frontend engineering · Device management · Synchronisation<br><br><strong>Contribution</strong>Development of the centralised web interface and device-control functionality.</div>
+  </article>
+</section>
+
+<hr class="rule">
+
+<section class="section" id="skills">
+  <div class="section-head">
+    <div><div class="eyebrow">02 / Toolkit</div><h2>Tools I work<br>with.</h2></div>
+    <p class="section-intro">Technologies used across my professional role and academic projects. The emphasis is on practical development experience rather than a list of every tool I have encountered.</p>
+  </div>
+  <div class="skills">
+    <div class="skill"><h3>Backend</h3><p>Java<br>Spring Boot<br>Node.js<br>Express.js<br>REST APIs</p></div>
+    <div class="skill"><h3>Frontend & mobile</h3><p>Angular<br>TypeScript<br>JavaScript<br>Kotlin<br>React</p></div>
+    <div class="skill"><h3>Data & cloud</h3><p>PostgreSQL<br>TimescaleDB<br>SQLite<br>SQL<br>AWS</p></div>
+    <div class="skill"><h3>Engineering</h3><p>Git / GitHub<br>Jest<br>Bash<br>OMOP CDM<br>Testing & deployment</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="section" id="approach">
+  <div class="section-head">
+    <div><div class="eyebrow">03 / My approach</div><h2>Start with<br>the people.</h2></div>
+    <p class="section-intro">I’m curious about what people need, what they value and where they encounter friction. Understanding users’ needs, preferences and expectations helps me make better product decisions and build experiences that feel clear, intuitive and genuinely useful.</p>
+  </div>
+  <div class="education-grid">
+    <div class="edu"><h3>Listen & understand</h3><p>Explore users’ goals, preferences and pain points before jumping to a solution.</p></div>
+    <div class="edu"><h3>Improve the experience</h3><p>Turn what I learn into thoughtful functionality, simple interactions and continuous improvements.</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="section" id="experience">
+  <div class="section-head">
+    <div><div class="eyebrow">04 / Experience</div><h2>Where I’ve<br>contributed.</h2></div>
+    <p class="section-intro">Professional experience in software development, alongside earlier experience in retail and other working environments.</p>
+  </div>
+  <div class="timeline">
+    <div></div>
+    <div>
+      <article class="timeline-item">
+        <div class="date">September 2025 — Present</div>
+        <div><h3>Full Stack Developer</h3><p><b>Carreras Grupo Logístico</b><br>Developing and maintaining in-house web and mobile applications. Backend development with Java and Spring Boot, REST API integration, Angular frontend features, Android development with Kotlin, SQL databases, testing and deployments.</p></div>
+      </article>
+      <article class="timeline-item">
+        <div class="date">June — September 2024</div>
+        <div><h3>Retail experience</h3><p><b>Inditex — Zara</b><br>Previous experience within the Inditex environment.</p></div>
+      </article>
+      <article class="timeline-item">
+        <div class="date">July — November 2023</div>
+        <div><h3>Retail experience</h3><p><b>Calzados Van Back</b></p></div>
+      </article>
+      <article class="timeline-item">
+        <div class="date">July — August 2022</div>
+        <div><h3>Professional experience</h3><p><b>Industrias Català</b></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="section" id="education">
+  <div class="section-head">
+    <div><div class="eyebrow">05 / Education</div><h2>Learning across<br>disciplines.</h2></div>
+    <p class="section-intro">A foundation in computer engineering, complemented by an international academic experience in Italy.</p>
+  </div>
+  <div class="education-grid">
+    <div class="edu"><h3>BSc in Computer Engineering</h3><p>Information Systems specialisation<br>University of Zaragoza · 2021–2025</p></div>
+    <div class="edu"><h3>Erasmus+ academic placement</h3><p>University of Modena and Reggio Emilia, Italy<br>Lively Ageing project</p></div>
+  </div>
+  <div class="education-grid" style="margin-top:28px">
+    <div class="edu"><h3>Languages</h3><p>Spanish — Native<br>English — B1, Cambridge certified</p></div>
+    <div class="edu"><h3>Additional</h3><p>Driving licence — Category B</p></div>
+  </div>
+</section>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="eyebrow" style="color:#c49b80">06 / Contact</div>
+        <h2>Let’s build<br>what’s next.</h2>
+        <p>I’m especially interested in teams that put people at the centre of technology. I enjoy learning about users’ needs, preferences and behaviours, and using that understanding to make digital products more intuitive, accessible and useful. Feel free to get in touch.</p>
+        <a href="mailto:1308.lucia.pina@gmail.com">1308.lucia.pina@gmail.com</a>
+      </div>
+      <div class="footer-meta">
+        Zaragoza, Spain<br>
+        <a href="mailto:1308.lucia.pina@gmail.com">Email</a><br>
+        <a href="https://github.com/luoolmos" target="_blank" rel="noopener noreferrer">GitHub · @luoolmos</a><br>
+        <a href="https://www.linkedin.com/in/luc%C3%ADa-olmos-ortega-712b592bb/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+    <div class="smallprint">© 2026 Lucía Olmos Ortega · Portfolio draft</div>
+  </div>
+</footer>
+</main>
+</body>
+</html>
